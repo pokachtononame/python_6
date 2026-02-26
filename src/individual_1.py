@@ -11,23 +11,23 @@ def add_student():
     grades_list = input("Успеваемость (5 оценок через пробел): ").split()
 
     grades = []
-    error = False
+    has_error = False
     for i in range(5):
         try:
             grade = int(grades_list[i])
             if grade < 1 or grade > 5:
                 print("\nОшибка: неправильный формат данных", file=sys.stderr)
-                error = True
+                has_error = True
                 break
             grades.append(grade)
         except ValueError:
             print("\nОшибка: неправильный тип данных", file=sys.stderr)
-            error = True
+            has_error = True
             break
 
     if len(grades) < 5:
         print("\nОшибка: неправильное количество оценок", file=sys.stderr)
-        error = True
+        has_error = True
 
     student = {
         'name': name,
@@ -35,7 +35,7 @@ def add_student():
         'grades': grades
     }
 
-    if not error:
+    if not has_error:
         return student
     else:
         return None
